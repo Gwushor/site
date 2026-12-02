@@ -19,7 +19,7 @@ const dateFmt = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-US', {
   year: 'numeric',
 });
 // Английский канал существует только при английских постах — не ведём на пустой адрес.
-const feedHref = asset(lang === 'en' && posts.length > 0 ? '/en/rss.xml' : '/rss.xml');
+const feedHref = asset(lang === 'en' && posts.length > 0 ? '/rss.xml' : '/ru/rss.xml');
 ---
 
 <div class="page-head">

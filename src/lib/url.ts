@@ -1,4 +1,4 @@
-// Ссылки внутри сайта: работают и на превью, и под /site/ на GitHub Pages.
+// Ссылки внутри сайта: работают и на превью, и в корне grushor.dpdns.org.
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const clean = (path: string): string => path.replace(/^\/+/, '').replace(/\/+$/, '');
 

@@ -7,7 +7,7 @@ import '../styles/riso.css';
 
 interface Props {
   lang: Lang;
-  /** Путь страницы без base: '/', '/about', '/projects/alpha', '/cv'. */
+  /** Путь страницы без base: '/', '/about', '/projects/alpha', '/resume'. */
   path: string;
   /** Полный <title> страницы из content.meta.pages — без склейки с именем проекта. */
   title: string;
@@ -40,9 +40,9 @@ const altPaths: Partial<Record<Lang, string>> = alternates ?? {
 };
 const altRu = altPaths.ru ? new URL(href(altPaths.ru), Astro.site) : undefined;
 const altEn = altPaths.en ? new URL(href(altPaths.en), Astro.site) : undefined;
-const altDefault = altRu ?? altEn;
+const altDefault = altEn ?? altRu;
 const switchTarget = alternates ? alternates[other] : localPath(path, other);
-const enFeed = (await hasEnglishPosts()) ? asset('/en/rss.xml') : undefined;
+const enFeed = (await hasEnglishPosts()) ? asset('/rss.xml') : undefined;
 ---
 
 <!doctype html>
@@ -64,7 +64,7 @@ const enFeed = (await hasEnglishPosts()) ? asset('/en/rss.xml') : undefined;
     {altRu && <link rel="alternate" hreflang="ru" href={altRu} />}
     {altEn && <link rel="alternate" hreflang="en" href={altEn} />}
     {altDefault && <link rel="alternate" hreflang="x-default" href={altDefault} />}
-    <link rel="alternate" type="application/rss+xml" title={t.blog.feedTitle} href={asset('/rss.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={t.blog.feedTitle} href={asset('/ru/rss.xml')} />
     {enFeed && <link rel="alternate" type="application/rss+xml" title={t.blog.feedTitle} href={enFeed} />}
   </head>
   <body class="grain">

@@ -86,14 +86,14 @@ try {
   } else {
     // 2. Собранная страница поста — без исполняемого.
     const pages = [];
-    for (const dir of ['blog', join('en', 'blog')]) {
+    for (const dir of [join('ru', 'blog'), 'blog']) {
       const base = join(root, 'dist', dir);
       for (const entry of await readdir(base, { withFileTypes: true }).catch(() => [])) {
         if (entry.isDirectory()) pages.push(join(base, entry.name, 'index.html'));
       }
     }
     if (!pages.some((p) => p.endsWith(join('zz-xss-fixture', 'index.html')))) {
-      errors.push('страница фикстуры не собралась: dist/blog/zz-xss-fixture/index.html нет');
+      errors.push('страница фикстуры не собралась: dist/ru/blog/zz-xss-fixture/index.html нет');
     }
     for (const page of pages) await scanHtml(page);
   }
@@ -116,7 +116,7 @@ try {
 } finally {
   await rm(fixture, { force: true });
   await rm(nestedDir, { recursive: true, force: true });
-  await rm(join(root, 'dist', 'blog', 'zz-xss-fixture'), { recursive: true, force: true });
+  await rm(join(root, 'dist', 'ru', 'blog', 'zz-xss-fixture'), { recursive: true, force: true });
 }
 
 if (errors.length > 0) {

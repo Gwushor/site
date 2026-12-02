@@ -93,5 +93,5 @@ const home = content[lang].meta.nav[0].label;
 
 <div class="backline">
   <a class="btn" href={href(localPath('/', lang))}>← {home}</a>
-  <a class="btn" href={href(localPath('/cv', lang))}>{content[lang].meta.nav[3].label} →</a>
+  <a class="btn" href={href(localPath('/resume', lang))}>{content[lang].meta.nav.find((item) => item.path === '/resume')?.label} →</a>
 </div>

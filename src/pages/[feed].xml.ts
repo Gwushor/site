@@ -1,14 +1,17 @@
-import type { APIRoute } from 'astro';
+import type { APIRoute, GetStaticPaths } from 'astro';
 import { content } from '../content';
-import { postsByLang, postPath } from '../lib/blog';
+import { hasEnglishPosts, postsByLang, postPath } from '../lib/blog';
 import { asset, href } from '../lib/url';
 import { feedXml, type FeedItem } from '../lib/rss';
 
-/** Русский канал: /rss.xml. Черновики не попадают. */
+/** Английский канал /rss.xml собирается только при английских постах. */
+export const getStaticPaths: GetStaticPaths = async () =>
+  (await hasEnglishPosts()) ? [{ params: { feed: 'rss' } }] : [];
+
 export const GET: APIRoute = async ({ site }) => {
-  const t = content.ru.blog;
+  const t = content.en.blog;
   const abs = (path: string): string => new URL(path, site).href;
-  const items: FeedItem[] = (await postsByLang('ru')).map((post) => ({
+  const items: FeedItem[] = (await postsByLang('en')).map((post) => ({
     title: post.data.title,
     description: post.data.description,
     link: abs(href(postPath(post))),
@@ -22,7 +25,7 @@ export const GET: APIRoute = async ({ site }) => {
     description: t.feedDescription,
     link: abs(href('/blog')),
     feedUrl: abs(asset('/rss.xml')),
-    lang: 'ru',
+    lang: 'en',
     items,
   });
 

@@ -1,5 +1,5 @@
 ---
-import { content } from '../content';
+import { content, localPath } from '../content';
 import type { Lang } from '../content';
 import { href } from '../lib/url';
 
@@ -38,6 +38,6 @@ const t = content[lang].about;
 </section>
 
 <div class="backline">
-  <a class="btn" href={href(lang === 'en' ? '/en' : '/')}>← {content[lang].meta.nav[0].label}</a>
+  <a class="btn" href={href(localPath('/', lang))}>← {content[lang].meta.nav[0].label}</a>
   <span class="kicker">роутинг работает</span>
 </div>

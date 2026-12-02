@@ -66,10 +66,10 @@ const sanitizePlugin = {
   },
 };
 
-// Проектная страница GitHub Pages: https://gwushor.github.io/site/
+// Корень пользовательского Pages: https://grushor.dpdns.org/
 export default defineConfig({
-  site: 'https://gwushor.github.io',
-  base: '/site/',
+  site: 'https://grushor.dpdns.org',
+  base: '/',
   trailingSlash: 'always',
   markdown: {
     // Подсветка кода на переменных riso-палитры (src/styles/blog.css), а не на тёмной теме.

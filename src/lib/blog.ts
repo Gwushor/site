@@ -15,13 +15,13 @@ export const publishedPosts = async (): Promise<Post[]> => {
 export const postsByLang = async (lang: Lang): Promise<Post[]> =>
   (await publishedPosts()).filter((post) => post.data.lang === lang);
 
-/** Путь поста без base: '/blog/<slug>' или '/en/blog/<slug>'. */
+/** Путь поста без base: '/blog/<slug>' (en) или '/ru/blog/<slug>'. */
 export const postPath = (post: Post): string =>
-  post.data.lang === 'en' ? `/en/blog/${post.id}` : `/blog/${post.id}`;
+  post.data.lang === 'en' ? `/blog/${post.id}` : `/ru/blog/${post.id}`;
 
 /** Пара перевода: кто-то ссылается translationOf на этот пост или он сам — на пару. */
 export const translationOf = (post: Post, all: Post[]): Post | undefined =>
   all.find((p) => p.id !== post.id && (p.data.translationOf === post.id || post.data.translationOf === p.id));
 
-/** Английским постам нужен свой RSS — канал /en/rss.xml собирается только при них. */
+/** Английским постам нужен свой RSS — канал /rss.xml собирается только при них. */
 export const hasEnglishPosts = async (): Promise<boolean> => (await postsByLang('en')).length > 0;

@@ -22,7 +22,7 @@ const blog = defineCollection({
     description: z.string(),
     /** Дата публикации: YYYY-MM-DD. */
     date: z.coerce.date(),
-    /** Язык поста — он же выбирает роут (/blog/ или /en/blog/). */
+    /** Язык поста — он же выбирает роут (/blog/ или /ru/blog/). */
     lang: z.enum(['ru', 'en']),
     tags: z.array(z.string()).default([]),
     /** Черновик: не попадает в сборку и в RSS. */

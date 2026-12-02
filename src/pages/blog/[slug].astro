@@ -8,7 +8,7 @@ import type { Lang } from '../../content';
 export async function getStaticPaths() {
   const posts = await publishedPosts();
   return posts
-    .filter((post) => post.data.lang === 'ru')
+    .filter((post) => post.data.lang === 'en')
     .map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
@@ -17,12 +17,12 @@ const all = await publishedPosts();
 const pair = translationOf(post, all);
 const { Content, headings } = await render(post);
 
-const alternates: Partial<Record<Lang, string>> = { ru: postPath(post) };
-if (pair && pair.data.lang === 'en') alternates.en = postPath(pair);
+const alternates: Partial<Record<Lang, string>> = { en: postPath(post) };
+if (pair && pair.data.lang === 'ru') alternates.ru = postPath(pair);
 ---
 
 <BaseLayout
-  lang="ru"
+  lang="en"
   path={postPath(post)}
   title={post.data.title}
   description={post.data.description}
@@ -30,5 +30,5 @@ if (pair && pair.data.lang === 'en') alternates.en = postPath(pair);
   publishedTime={post.data.date.toISOString()}
   alternates={alternates}
 >
-  <PostView lang="ru" post={post} translation={pair} {Content} {headings} />
+  <PostView lang="en" post={post} translation={pair} {Content} {headings} />
 </BaseLayout>

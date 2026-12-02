@@ -5,9 +5,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CvView from '../../components/CvView.astro';
 import { content } from '../../content';
 
-const seo = content.en.meta.pages.cv;
+const seo = content.ru.meta.pages.cv;
 ---
 
-<BaseLayout lang="en" path="/cv" title={seo.title} description={seo.description}>
-  <CvView lang="en" />
+<BaseLayout lang="ru" path="/resume" title={seo.title} description={seo.description}>
+  <CvView lang="ru" />
 </BaseLayout>
